@@ -1,0 +1,257 @@
+{
+  "total": 36,
+  "items": [
+    {
+      "eval": "eval-1",
+      "url": "https://bandicootlab.com/guide/apple-iphone-17-vs-google-pixel-10",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://bandicootlab.com/guide/apple-iphone-17-vs-google-pixel-10"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://www.tomsguide.com/phones/iphone-17-vs-pixel-10",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://www.tomsguide.com/phones/iphone-17-vs-pixel-10"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://www.notebookcheck.net/Apple-iPhone-17-smartphone-review-The-best-iPhone-of-the-year-is-unbelievably-close-to-an-iPhone-Pro.1129296.0.html",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://www.notebookcheck.net/Apple-iPhone-17-smartphone-review-The-best-iPhone-of-the-year-is-unbelievably-close-to-an-iPhone-Pro.1129296.0.html"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://www.notebookcheck.net/Google-Pixel-10-Smartphone-Review-Still-an-excellent-compact-Android-offering-six-months-later-with-some-let-downs.1120171.0.html",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://www.notebookcheck.net/Google-Pixel-10-Smartphone-Review-Still-an-excellent-compact-Android-offering-six-months-later-with-some-let-downs.1120171.0.html"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://www.notebookcheck.net/Google-Pixel-10-Pro-reduces-battery-capacity-after-just-200-charging-cycles.1092541.0.html",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://www.notebookcheck.net/Google-Pixel-10-Pro-reduces-battery-capacity-after-just-200-charging-cycles.1092541.0.html"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://www.dxomark.com/apple-iphone-17-camera-test/",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://www.dxomark.com/apple-iphone-17-camera-test/"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://illgaming.net/iphone-17-pro-vs-pixel-10-pro-review",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://illgaming.net/iphone-17-pro-vs-pixel-10-pro-review/"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://news.ycombinator.com/item?id=44963939",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://news.ycombinator.com/item?id=44963939"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://9to5google.com/2026/12/22/pixel-10-lowest-price-ever/",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://9to5google.com/2026/12/22/pixel-10-lowest-price-ever/"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://www.apple.com/shop/buy-iphone/iphone-17",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://www.apple.com/shop/buy-iphone/iphone-17"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://store.google.com/us/product/pixel_10?hl=en-US",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://store.google.com/us/product/pixel_10?hl=en-US"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://blog.google/products/android/quick-share-airdrop/",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://blog.google/products-and-platforms/platforms/android/quick-share-airdrop/"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://store.google.com/us/product/pixel_11?hl=en-US",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://store.google.com/us/product/pixel_11?hl=en-US"
+    },
+    {
+      "eval": "eval-1",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://react.dev/reference/react/StrictMode",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://react.dev/reference/react/StrictMode"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://react.dev/learn/lifecycle-of-reactive-effects",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://react.dev/learn/lifecycle-of-reactive-effects"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://react.dev/errors/418",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://react.dev/errors/418"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://stackoverflow.com/questions/72238175/why-useeffect-running-twice-and-how-to-handle-it-well-in-react",
+      "http": "403",
+      "verdict": "BLOCKED(403)",
+      "final": "https://stackoverflow.com/questions/72238175/why-useeffect-running-twice-and-how-to-handle-it-well-in-react"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://sentry.io/answers/react-useeffect-running-twice/",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://sentry.io/answers/react-useeffect-running-twice/"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://blog.openreplay.com/useeffect-runs-twice/",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://blog.openreplay.com/useeffect-runs-twice/"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://stackoverflow.com/questions/49055172/react-component-mounting-twice",
+      "http": "403",
+      "verdict": "BLOCKED(403)",
+      "final": "https://stackoverflow.com/questions/49055172/react-component-mounting-twice"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://docs.datadoghq.com/security/code_security/static_analysis/static_analysis_rules/jsx-react/no-nested-components/",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://docs.datadoghq.com/security/code_security/static_analysis/static_analysis_rules/jsx-react/no-nested-components/"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://stackoverflow.com/questions/56448760/why-does-component-remounted-every-time-it-recieves-different-keys",
+      "http": "403",
+      "verdict": "BLOCKED(403)",
+      "final": "https://stackoverflow.com/questions/56448760/why-does-component-remounted-every-time-it-recieves-different-keys"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://stackoverflow.com/questions/78107909/my-react-component-is-rendering-twice-in-production-even-with-strict-mode-off",
+      "http": "403",
+      "verdict": "BLOCKED(403)",
+      "final": "https://stackoverflow.com/questions/78107909/my-react-component-is-rendering-twice-in-production-even-with-strict-mode-off"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://nextjs.org/docs/messages/react-hydration-error",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://nextjs.org/docs/messages/react-hydration-error"
+    },
+    {
+      "eval": "eval-2",
+      "url": "https://github.com/erikras/react-redux-universal-hot-example/issues/429",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://github.com/erikras/react-redux-universal-hot-example/issues/429"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://thegpni.com/articles/show/23/International-Society-of-Sports-Nutrition-position-stand-safety-and-efficacy-of-creatine-supplementation-in-exercise-sport-and-medicine",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://app.thegpni.com/articles/23"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://doi.org/10.1186/s12882-025-04558-6",
+      "http": "503",
+      "verdict": "BLOCKED(503)",
+      "final": "https://bmcnephrol.biomedcentral.com/articles/10.1186/s12882-025-04558-6"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://doi.org/10.1053/j.jrn.2026.04.010",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://linkinghub.elsevier.com/retrieve/pii/S1051227626000828"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://medlineplus.gov/druginfo/natural/873.html",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://medlineplus.gov/druginfo/natural/873.html"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://doi.org/10.1136/bcr-2014-204754",
+      "http": "403",
+      "verdict": "BLOCKED(403)",
+      "final": "https://casereports.bmj.com/lookup/doi/10.1136/bcr-2014-204754"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://doi.org/10.3389/fnut.2025.1682746",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1682746/full"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://hn.algolia.com/api/v1/search?query=creatine%20kidney&tags=comment",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://hn.algolia.com/api/v1/search?query=creatine%20kidney&tags=comment"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://doi.org/10.1007/s00467-025-06784-4",
+      "http": "503",
+      "verdict": "BLOCKED(503)",
+      "final": "https://link.springer.com/10.1007/s00467-025-06784-4"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://www.uclahealth.org/news/article/why-everyones-talking-about-creatine",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://www.uclahealth.org/news/article/why-everyones-talking-about-creatine"
+    },
+    {
+      "eval": "eval-3",
+      "url": "https://www.scripps.org/news_items/8225-is-creatine-safe-for-your-kidneys",
+      "http": "200",
+      "verdict": "VERIFIED",
+      "final": "https://www.scripps.org/news_items/8225-is-creatine-safe-for-your-kidneys"
+    }
+  ]
+}
