@@ -46,7 +46,7 @@ Answer: For you the Pixel 10 is the lower-risk pick: ...
 **Fastest (any skills-compatible client):**
 
 ```bash
-npx skills add Bunny1239799/Be-Deep-Research-
+npx skills add Bunny1239799/deep-research-
 ```
 
 **Phone chat apps** (full guide: [`references/install-guide.md`](references/install-guide.md)):
@@ -57,10 +57,13 @@ npx skills add Bunny1239799/Be-Deep-Research-
 | **ChatGPT** | Settings → Personalization → Custom Instructions → paste [`compact-prompt.md`](compact-prompt.md) (fits the free-tier 1,500-char limit) |
 | **DeepSeek** | No custom-instruction field — paste `compact-prompt.md` as the first message of a kept-open chat, or use it in the API system prompt |
 | **Kimi** | Create a Kimi+ and paste `compact-prompt.md` into its system prompt |
+| **GLM (Z.ai)** | Settings → Custom Instructions → paste [`OS-MODULE-PROMPT.md`](OS-MODULE-PROMPT.md) — the full kernel-style operating prompt built for GLM 5.3 |
 
 ## How it works
 
 The core loop (full detail in [`SKILL.md`](SKILL.md)):
+
+> **Running GLM?** [`OS-MODULE-PROMPT.md`](OS-MODULE-PROMPT.md) wraps this whole loop as a kernel-style operating system for GLM 5.3 — scheduler, exception handling, watchdog, and all.
 
 1. **Requirements** — every answer states `Ask` + `Done means` (3–5 concrete checks), so it solves *your* problem, not a generic one
 2. **Questions** — rewrite the ask into 2–5 objective sub-questions (never search only your phrasing)
