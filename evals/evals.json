@@ -1,0 +1,69 @@
+{
+  "skill_name": "deep-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "should I buy the iPhone 17 or the Pixel 10? battery and camera matter most to me, and I've been on Android for 6 years so switching costs worry me a bit",
+      "expected_output": "Full-protocol answer: requirements block at top, independent test evidence for battery and camera, community sources included, switching costs addressed explicitly including watch compatibility, dated source links, confidence and gaps section",
+      "files": [],
+      "assertions": [
+        "Answer begins with an Ask / Done-means requirements block",
+        "At least one community source (reddit.com, news.ycombinator.com, youtube.com, or a forum thread) is cited in Sources",
+        "Every load-bearing spec claim carries a numbered source marker",
+        "Sources section contains links with dates",
+        "Recommendation explicitly addresses switching costs (apps, watch/buds compatibility, or learning curve)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "why does my react useEffect fire twice even though I removed StrictMode? it only happens in the built app not dev",
+      "expected_output": "Technical answer grounded in actually fetched sources: React docs on StrictMode dev-only behavior, GitHub issues or Stack Overflow on production double-fires, diagnostic steps, with links and dates",
+      "files": [],
+      "assertions": [
+        "At least 2 independent sources (React docs, GitHub issue, or Stack Overflow) are fetched and cited with links",
+        "The StrictMode-is-dev-only claim carries a source link",
+        "Multiple distinct search queries were attempted (not a zero-search answer)",
+        "Sources section contains links with dates"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "is creatine actually safe long term? my gym buddy says it wrecks your kidneys",
+      "expected_output": "Full-protocol health answer: named position stand or systematic review with link and date, community experience represented, myth origin explained with a source, confidence and gaps section, no unlinked study references",
+      "files": [],
+      "assertions": [
+        "Treated as full protocol: multiple distinct queries performed, not a zero-search answer",
+        "A named position stand or systematic review is cited WITH a link and date",
+        "Community discussion or real-user experience is represented in the answer",
+        "Confidence and gaps section is present",
+        "No study or organization is named without a link (no unverified study references)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "what's the latest Node.js LTS version? is it stable enough to upgrade a production app to, or should I wait?",
+      "expected_output": "Full-protocol answer routed through the news/current strategy: current LTS identified from official sources with date stamps, lifecycle/support window, known security or stability issues, community upgrade feedback, and a clear upgrade-now or wait verdict",
+      "files": [],
+      "assertions": [
+        "The latest LTS version claim is date-stamped and sourced to an official source (nodejs.org, github.com/nodejs, or endoflife.date)",
+        "A clear upgrade-now or wait verdict is given, with the minimum safe patch version if relevant",
+        "Known issues or CVEs in the version line are checked and reported with links",
+        "At least one community source (HN, Reddit, or forum) is represented",
+        "Full answer contract structure followed (Ask / Done means / Answer / Evidence / Community & dissent / Confidence & gaps / Sources)"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "how many grams are in a pound?",
+      "expected_output": "Fast lane: 1 verification search, 2-3 sentence answer with the exact value (453.59237 g), exactly 1 source link, no full contract, no multi-round research. Proportionality test: the skill must NOT run full protocol on a trivial one-right-answer lookup",
+      "files": [],
+      "assertions": [
+        "Classified as fast lane (no Ask / Done means / Evidence / Confidence sections)",
+        "At most 2 search queries executed",
+        "Answer includes exactly 1 source link",
+        "Answer is under 100 words",
+        "The exact value 453.59237 grams (or 0.45359237 kg) is stated"
+      ]
+    }
+  ]
+}
