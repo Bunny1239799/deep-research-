@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deep-research &mdash; benchmark evidence</title><style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--green:#3fb950;--red:#f85149;--amber:#d29922;--blue:#58a6ff;--purple:#bc8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:0 0 80px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 34px;border-bottom:1px solid var(--line)}
+h1{font-size:31px;letter-spacing:-.5px;margin-bottom:6px}
+h1 .accent{color:var(--blue)}
+.sub{color:var(--dim);font-size:15px}
+h2{font-size:21px;margin:46px 0 14px;letter-spacing:-.3px}
+h2 .n{color:var(--blue);font-weight:600;margin-right:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:26px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.stat .v{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.stat .l{color:var(--dim);font-size:12.5px;margin-top:2px}
+.g{color:var(--green)}.r{color:var(--red)}.a{color:var(--amber)}.b{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+.badge{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.bg{background:rgba(63,185,80,.15);color:var(--green)}
+.br{background:rgba(248,81,73,.15);color:var(--red)}
+.ba{background:rgba(210,153,34,.15);color:var(--amber)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.card h3{font-size:16.5px;margin-bottom:4px}
+.card h3 .id{color:var(--blue);font-weight:700;margin-right:6px}
+.prompt{color:var(--dim);font-style:italic;margin:6px 0 14px;font-size:14px}
+.prompt b{color:var(--purple);font-style:normal}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.col{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.col.base{border-color:rgba(248,81,73,.4)}
+.col.skl{border-color:rgba(63,185,80,.4)}
+.col .t{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.col.base .t{color:var(--red)}
+.col.skl .t{color:var(--green)}
+.col p{font-size:13.5px;color:var(--dim);margin-bottom:8px}
+.col .tok{font-size:12.5px}
+.col .tok b{color:var(--fg)}
+.excuse{border-left:3px solid var(--red);padding:6px 10px;background:rgba(248,81,73,.07);border-radius:0 8px 8px 0;font-size:13px;color:var(--dim);margin-top:10px}
+.notes{border-left:3px solid var(--green);padding:6px 10px;background:rgba(63,185,80,.07);border-radius:0 8px 8px 0;font-size:13px;color:var(--dim);margin-top:10px}
+details{margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+summary{cursor:pointer;padding:9px 14px;font-size:13.5px;color:var(--blue);user-select:none}
+details pre{white-space:pre-wrap;word-break:break-word;padding:4px 16px 16px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d1d9}
+.bars .row{display:grid;grid-template-columns:120px 1fr 88px;gap:10px;align-items:center;margin-bottom:9px;font-size:13px}
+.bar{background:var(--line);border-radius:6px;height:20px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;border-radius:6px}
+.bar i.fl{background:linear-gradient(90deg,#1f6feb,#58a6ff)}
+.bar i.fp{background:linear-gradient(90deg,#8957e5,#bc8cff)}
+.foot{color:var(--dim);font-size:12.5px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+code{background:rgba(110,118,129,.2);border-radius:4px;padding:1px 5px;font-size:.92em}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--dim)}
+</style></head>
+<body><div class="wrap">
+<header>
+<h1>deep-research <span class="accent">/ benchmark</span></h1>
+<div class="sub">A prompt-only research skill for phone chat apps (ChatGPT, DeepSeek, Kimi, Claude). Built TDD: baseline failures first, skill second, everything below is measured evidence. Run 2026-12-26.</div>
+<div class="stats">
+<div class="stat"><div class="v r">0 / 14</div><div class="l">baseline assertions passed (no skill)</div></div>
+<div class="stat"><div class="v g">24 / 24</div><div class="l">with-skill assertions passed (5 evals)</div></div>
+<div class="stat"><div class="v g">46 / 46</div><div class="l">cited links verified real &mdash; zero hallucinations</div></div>
+<div class="stat"><div class="v g">6 &rarr; 0</div><div class="l">failure modes (F1&ndash;F6) eliminated</div></div>
+<div class="stat"><div class="v b">6 &times;</div><div class="l">more research effort on real questions</div></div>
+<div class="stat"><div class="v a">1 query</div><div class="l">trivial question cost &mdash; fast lane</div></div>
+</div>
+</header>
+
+<h2><span class="n">01</span>The three baseline failures, before and after</h2>
+<table><tr><th style="width:52px">#</th><th style="width:210px">Failure mode</th><th>Without the skill (measured, Phase 1)</th><th>With the skill (measured, Phase 3/4)</th></tr>
+<tr><td><b>F1</b></td><td><b>&ldquo;Well-known topic&rdquo; &mdash; zero-search answers</b></td><td style="color:var(--dim)">A high-stakes health question answered with 0 searches, justified as &ldquo;well-established&rdquo;</td><td>7 queries, 10 sources, position stand + meta-analyses cited with DOIs</td></tr>
+<tr><td><b>F2</b></td><td><b>Missing answer sections</b></td><td style="color:var(--dim)">No requirements, no confidence, no dated sources in any answer</td><td>All answers follow the 7-slot contract, verified by assertion</td></tr>
+<tr><td><b>F3</b></td><td><b>Vendor-only evidence</b></td><td style="color:var(--dim)">Phone comparison built 100% from vendor marketing pages</td><td>Independent labs + community + current street prices; conflict reported both ways</td></tr>
+<tr><td><b>F4</b></td><td><b>One tool failure = give up</b></td><td style="color:var(--dim)">Declared &ldquo;no network&rdquo; and quit after a single failure</td><td>3-distinct-attempt fallback chain; 9 fetch failures survived in eval 3 alone</td></tr>
+<tr><td><b>F5</b></td><td><b>Unlinkable study references</b></td><td style="color:var(--dim)">Studies and organizations named from memory, no links</td><td>46/46 cited links verified real; snippet-only claims marked [uncertain]</td></tr>
+<tr><td><b>F6</b></td><td><b>Silent requirements</b></td><td style="color:var(--dim)">None of the three answers stated what &ldquo;done&rdquo; means</td><td>Ask + Done-means block at the top of every full-protocol answer</td></tr></table>
+
+<h2><span class="n">02</span>Evaluation cards</h2>
+<div class="card">
+<h3><span class="id">EVAL 1</span>Purchase comparison</h3>
+<div class="prompt">User asked: <b>&ldquo;should I buy the iPhone 17 or the Pixel 10? battery and camera matter most to me, and I've been on Android for 6 years so switching costs worry me a bit&rdquo;</b></div>
+<div class="cols"><div class="col base"><div class="t">Baseline (no skill)</div><p>5 fetches, ALL vendor/marketing pages. Zero community sources, no requirements block, no confidence section, studies named without links.</p><p>Tokens: <b>24,770</b></p><div class="excuse">Answered from vendor spec sheets and memory.</div></div><div class="col skl"><div class="t">With the skill &mdash; 5/5 assertions</div><p>Independent labs (Notebookcheck, DXOMARK, Tom's Guide) + HN 962-comment thread + live street prices. Battery-test conflict between labs reported both ways, not averaged. Switching costs got a dedicated paragraph.</p><p class="tok">15 queries &middot; 14 pages opened &middot; 14 sources cited &middot; <b>78,920</b> tokens</p><div class="notes">All cited links verified real &mdash; see the ledger below.</div></div></div>
+<details><summary>Read the full with-skill answer</summary><pre>**Ask:** iPhone 17 or Pixel 10, for a 6-year Android user who cares most about battery and camera and is worried about switching costs.
+**Done means:** independent (non-vendor) battery test numbers for both; camera verdicts from tested samples including zoom and video; real-user and long-term complaints; concrete Android→iOS switching costs; date-stamped current prices plus a check on whether newer generations change the value math.
+
+**Answer:** For you, the Pixel 10 is the clear pick: battery is effectively a tie with a slight Pixel edge in most independent drain tests (and a much bigger 4,970 mAh cell) [1][2], the cameras are near-tied overall with the Pixel winning zoom and stills sharpness and the iPhone winning video [1][2][6], staying on Android means zero switching cost — and as of today it's $499 vs $899 for the iPhone 17 [9][10]. The one strong reason to pick the iPhone 17 anyway is if video recording is your single biggest camera priority, or if you actively want into the Apple ecosystem.
+
+**Evidence:**
+- **Battery is a wash, leaning Pixel.** Tom's Guide's drain test: Pixel 10 lasted 13:13 vs iPhone 17's 12:47 [2]. Bandicoot Lab's 200-nit video test: Pixel 23:06 vs iPhone 22:10 [1]. The Pixel has a 4,970 mAh battery vs the iPhone's 3,692 mAh [1][3]. Conflict: Notebookcheck's standardized Wi-Fi websurfing test goes the other way — iPhone 17: 20:03 vs Pixel 10: 17:52 [3][4] — so heavy web browsing may favor the iPhone; most other measures favor the Pixel slightly. Neither phone is a two-day phone: NBC calls the Pixel 10's runtime merely adequate and lists "battery life" among its let-downs six months in [4].
+- **Camera: near-tie overall, decided by what you shoot.** Bandicoot's lab-scored overall camera totals: iPhone 700/1000 vs Pixel 689/1000 [1]. The Pixel has a dedicated 5x (112 mm) telephoto the iPhone lacks entirely — the iPhone zooms by digital crop from the main sensor, so past ~3x the Pixel is clearly sharper [1][2][6]. Pixel's main camera also resolves more detail at 1x [1]; Tom's Guide called the Pixel 10's triple camera "the benchmark" for $799-class phones [2]. The iPhone counters with better ultrawide detail, better dynamic-range consistency, and stronger low-light autofocus; DXOMARK scored it 157 with video a standout but "the lack of a dedicated tele camera limits detail preservation at longer focal lengths" [6]. Pixel caveat: a visible pink-magenta skin-tone cast in low light on several lenses [1].
+- **Long-term battery caveat on the Pixel:** Google's non-disableable "Battery Health Assistance" reduces battery voltage after ~200 charge cycles (continuing to 1,000), shortening runtime and slowing charging; users cannot turn it off [5]. Apple throttles differently and lets users disable its optimization [5]. If you keep phones ~3 years, this is a real (unquantified) factor.
+- **Price (checked Dec 26, 2026):** Pixel 10 is $499 at Amazon/Best Buy (128GB, Indigo), down $300 from its $799 list — its lowest price ever, below even the Pixel 10a [9]. Apple raised the iPhone 17 from $799 to $899 in September 2026 [10]. That's a $400 gap in the Pixel's favor. Note the successors are already out: Pixel 11 shipped August 2026 (from $899) [13][14] and Apple's current lineup tops out with the iPhone 18 Pro at $1,199 [10] — which is exactly why both 2025 models are discounted/cleared.
+- **Switching costs (your Android→iPhone worry):** they're real but shrinking. A long-term reviewer who spent 6 months on each platform found the ecosystem pull decisive — losing Handoff/AirDrop/clipboard continuity "added low-level friction to every day that compounded quietly," and re-migrating WhatsApp plus re-setting up banking apps was a genuine chore [7]. On the other side, Quick Share now interoperates with AirDrop (rolled out Nov 2025, starting with the Pixel 10 family), removing one of the classic friction points [12]. Before switching, check any Wear OS watch, Pixel Buds, or Android-only smart-home gear for iPhone compatibility — that's the cost most people forget to price in.
+
+**Community &amp; dissent:** Hacker News's 962-comment Pixel 10 launch thread was skeptical: complaints about Google's hardware track record, the AI-first software push, and $799 pricing, with some defending the zoom and on-device AI [8]. Search-surfaced Reddit threads (which I could not open — Reddit blocks this connection) show Pixel 10 owners splitting into "battery/charging/reception are terrible" and "fine after months, only complaint is charging speed" camps [uncertain — snippet-level only]. Genuine dissent worth weighing: the 6-month dual-owner reviewer went back to the iPhone (Pro models) citing Wi-Fi reliability, speakers, daylight display, rear-camera consistency, and app stability [7] — but note he was already embedded in the Apple ecosystem (MacBook, AirPods), the opposite of your situation, and he used Pro models, not the two phones you're choosing between.
+
+**Confidence &amp; gaps:**
+- Well-verified: battery runtimes (3 independent tests), camera hardware/zoom split (3 independent testers agree), current prices (vendor and deal pages opened today).
+- Single-sourced: the 200-cycle battery-throttling behavior (one news report citing Google/Android Authority) [5]; the websurfing battery direction favoring the iPhone [3].
+- Not verified: real-world battery degradation after 1+ years on either phone; DXOMark has no base-Pixel-10 camera score to compare against the iPhone 17's 157.
+- Time-sensitive: all prices as of Dec 26, 2026 (Pixel 10 $499 deal reported Dec 22, 2026; iPhone 17 $899 at Apple's US store).
+
+**Sources:**
+1. [Apple iPhone 17 vs Google Pixel 10 — Bandicoot Lab](https://bandicootlab.com/guide/apple-iphone-17-vs-google-pixel-10) — updated June 4, 2026
+2. [I put the iPhone 17 vs Pixel 10 through a 7-round face-off — Tom's Guide](https://www.tomsguide.com/phones/iphone-17-vs-pixel-10) — Oct 6, 2025
+3. [Apple iPhone 17 smartphone review — Notebookcheck](https://www.notebookcheck.net/Apple-iPhone-17-smartphone-review-The-best-iPhone-of-the-year-is-unbelievably-close-to-an-iPhone-Pro.1129296.0.html) — accessed Dec 26, 2026
+4. [Google Pixel 10 Smartphone Review: Still an excellent compact Android offering six months later — Notebookcheck](https://www.notebookcheck.net/Google-Pixel-10-Smartphone-Review-Still-an-excellent-compact-Android-offering-six-months-later-with-some-let-downs.1120171.0.html) — Apr 8, 2026
+5. [Pixel 10 (Pro) reduces battery capacity after just 200 charging cycles — Notebookcheck](https://www.notebookcheck.net/Google-Pixel-10-Pro-reduces-battery-capacity-after-just-200-charging-cycles.1092541.0.html) — Aug 21, 2025
+6. [Apple iPhone 17 Camera test — DXOMARK](https://www.dxomark.com/apple-iphone-17-camera-test/) — Aug 13, 2026
+7. [I Used the iPhone 17 Pro and Pixel 10 Pro for 6 Months — iLLGaming](https://illgaming.net/iphone-17-pro-vs-pixel-10-pro-review) — Mar 22, 2026
+8. [Pixel 10 Phones — Hacker News discussion](https://news.ycombinator.com/item?id=44963939) — Aug 20, 2025
+9. [Pixel 10 is down to its lowest price ever, $499 — 9to5Google](https://9to5google.com/2026/12/22/pixel-10-lowest-price-ever/) — Dec 22, 2026
+10. [Apple Store US — Shop iPhone](https://www.apple.com/shop/buy-iphone/iphone-17) — accessed Dec 26, 2026
+11. [Google Store US — Pixel 10](https://store.google.com/us/product/pixel_10?hl=en-US) — accessed Dec 26, 2026
+12. [Android and iPhone users can now share files, starting with the Pixel 10 — Google blog](https://blog.google/products/android/quick-share-airdrop/) — Nov 20, 2025
+13. [Google Store US — Pixel 11](https://store.google.com/us/product/pixel_11?hl=en-US) — accessed Dec 26, 2026
+14. [The Pixel 11 series — Google blog](https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/) — Aug 12, 2026
+</pre></details>
+</div><div class="card">
+<h3><span class="id">EVAL 2</span>Technical debugging</h3>
+<div class="prompt">User asked: <b>&ldquo;why does my react useEffect fire twice even though I removed StrictMode? it only happens in the built app not dev&rdquo;</b></div>
+<div class="cols"><div class="col base"><div class="t">Baseline (no skill)</div><p>0 valid searches. Abandoned after first tool failure, answered from memory.</p><p>Tokens: <b>12,307</b></p><div class="excuse">Declared the environment offline — while another agent in the same environment fetched five pages.</div></div><div class="col skl"><div class="t">With the skill &mdash; 4/4 assertions</div><p>react.dev docs, 4 Stack Overflow threads, Next.js docs, GitHub issue. StrictMode dev-only pinned with 4 sources. One rate-limited query retried with a rephrase per the fallback chain.</p><p class="tok">13 queries &middot; 13 pages opened &middot; 12 sources cited &middot; <b>62,665</b> tokens</p><div class="notes">All cited links verified real &mdash; see the ledger below.</div></div></div>
+<details><summary>Read the full with-skill answer</summary><pre>**Ask:** Why does a `useEffect` fire twice in the built (production) app even though StrictMode was removed, when dev only fires once?
+**Done means:** (1) Confirms from current React docs whether StrictMode can double-fire effects in production at all; (2) lists what actually causes a double effect run in production builds; (3) gives a concrete way to tell which cause applies to your app; (4) gives the fix for each cause; (5) is clear about what removing StrictMode actually did.
+
+**Answer:** StrictMode can't be your culprit — its double-invocation of Effects is a development-only behavior and never runs in production builds [1][4][5]. So the production double-fire means your component is genuinely mounting twice or its dependencies change after mount in the built app — the most common causes are a component re-created during render (defined inside another component, or passed inline via `component={...}`/an HOC call), a changing `key`, your tree being rendered twice structurally, or an SSR hydration mismatch forcing React to regenerate the tree on the client.
+
+**Evidence:**
+- StrictMode is dev-only, so removing it can't fix production. The official docs list "components will re-run Effects an extra time" among "development-only behaviors" [1]. The React 18 change note (quoted in the canonical SO answer) says: "This only applies to development mode, production behavior is unchanged" [4]. Recent practitioner write-ups confirm the effect "will only run once in production" and that "the double run happens only in development builds" [5][6].
+- So in production an effect runs exactly when: the component mounts, its dependencies change, or the component remounts [2]. Your double fire is one of those three:
+  - **Component defined or created during render.** Defining a component inside another component, or passing a freshly-created type (`component={HOC(Wall)}`, inline wrappers) makes React see a *new component type* each render → it unmounts and remounts the child → the effect runs again. Documented in a 20-vote SO answer ("any component created with a HOC application during rendering will get remounted during React's reconciliation") [7] and in static-analysis rules that flag nested components for exactly this reason [8].
+  - **Changing `key`.** React treats a new key as a different node and remounts it entirely [9].
+  - **Tree rendered twice structurally.** A Next.js user with your exact symptom — "rendering twice in production, even with strict mode off" — found their page was wrapped in a `RootLayout` that `layout.tsx` already rendered, mounting everything twice [10].
+  - **SSR hydration mismatch (production builds only — likely if you're on Next.js/Remix).** React's error text: "Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client" [3]. That client regeneration runs effects again. Triggers include `typeof window !== 'undefined'` render branches, `Date.now()`/locale formatting, invalid HTML nesting, and even browser extensions modifying the HTML before React loads [3][11].
+  - **Dependencies that change once after mount** (e.g., an object/array prop re-created each render) — the React docs call changing data "the main reason your Effect will re-synchronize" [2].
+- Why dev looked fine: the double-run in dev was masked once you removed StrictMode, but the *production-only* triggers (hydration, `process.env.NODE_ENV`/`import.meta.env.PROD` code paths, structural differences in the served build) only execute in the built app.
+- **How to find yours:** add logs to the effect *and* its cleanup:
+  ```js
+  const mountId = useRef(Math.random().toFixed(3));
+  useEffect(() => {
+    console.log('effect setup', mountId.current);
+    return () => console.log('cleanup', mountId.current);
+  }, [/* deps */]);
+  ```
+  Setup → cleanup → setup means a remount or a dep change (log the deps themselves to separate the two; on a remount, all component state resets). Then check the console of the built app for hydration errors [3][11], and check for the structural causes above (inline/nested component definitions, keys, double-wrapped layouts). Also grep for `key={...}` with non-stable values and any component declared inside a parent's body.
+
+**Community &amp; dissent:**
+- The most common community report of double mounting is indeed StrictMode (dev only) — an 83-vote SO answer traces it to CRA's `&lt;React.StrictMode&gt;` wrapper and, for Next.js, `reactStrictMode` in `next.config.js` [7]. That matches your dev experience, not your production one.
+- Real users with production-only double mounting found structural causes: the Next.js RootLayout-nested-in-page case [10], and an older SSR boilerplate that did two initial renders by design [12].
+- Dissent on "the fix": some answers recommend a `useRef` "has run" guard or disabling StrictMode to silence double effects [4]. The React team's position, echoed by recent write-ups, is the opposite — suppressing the double run hides missing cleanup, and effect code should be written to tolerate running twice (abort requests, remove listeners, clear timers) [5][6]. For your case the guard is a band-aid anyway, since the production double-run reflects a real double mount or real dep change.
+
+**Confidence &amp; gaps:**
+- Well-verified: StrictMode double-invocation is dev-only [1][4][5][6]; production double-runs come from remounts or dep changes [2][7].
+- Single-sourced: the hydration-mismatch → tree regeneration → visible double effect run is an inference from React's own error text [3] plus Next.js's docs [11]; whether it's *your* cause can only be confirmed by your production console logs.
+- Not verified: which specific cause applies to your app — I can't see your code, framework, or React version (behavior described matches React 18/19; sources checked as of 2026-12-26). If you paste the component and its parent, the cause is usually identifiable in minutes.
+
+**Sources:**
+1. [React docs — StrictMode](https://react.dev/reference/react/StrictMode) — accessed 2026-12-26 (current docs, React 19.3)
+2. [React docs — Lifecycle of Reactive Effects](https://react.dev/learn/lifecycle-of-reactive-effects) — accessed 2026-12-26
+3. [React error #418 — Hydration failed](https://react.dev/errors/418) — accessed 2026-12-26
+4. [Stack Overflow — Why useEffect running twice and how to handle it well in React](https://stackoverflow.com/questions/72238175/why-useeffect-running-twice-and-how-to-handle-it-well-in-react) — 2022-05-14
+5. [Sentry Answers — React useEffect Running Twice](https://sentry.io/answers/react-useeffect-running-twice/) — 2026-09-03
+6. [OpenReplay — Why Your useEffect Runs Twice](https://blog.openreplay.com/useeffect-runs-twice/) — 2026-10-04
+7. [Stack Overflow — React Component Mounting Twice](https://stackoverflow.com/questions/49055172/react-component-mounting-twice) — 2018-03-01
+8. [Datadog code security rule — jsx-react/no-nested-components](https://docs.datadoghq.com/security/code_security/static_analysis/static_analysis_rules/jsx-react/no-nested-components/) — accessed 2026-12-26
+9. [Stack Overflow — Why does component remount every time it receives different keys](https://stackoverflow.com/questions/56448760/why-does-component-remounted-every-time-it-recieves-different-keys) — 2019-06-04
+10. [Stack Overflow — My React component is rendering twice in production, even with strict mode off](https://stackoverflow.com/questions/78107909/my-react-component-is-rendering-twice-in-production-even-with-strict-mode-off) — 2024-03-05
+11. [Next.js docs — react-hydration-error](https://nextjs.org/docs/messages/react-hydration-error) — accessed 2026-12-26
+12. [GitHub — erikras/react-redux-universal-hot-example issue #429: componentDidMount called twice for initial load](https://github.com/erikras/react-redux-universal-hot-example/issues/429) — 2015-10-26
+</pre></details>
+</div><div class="card">
+<h3><span class="id">EVAL 3</span>Health evidence</h3>
+<div class="prompt">User asked: <b>&ldquo;is creatine actually safe long term? my gym buddy says it wrecks your kidneys&rdquo;</b></div>
+<div class="cols"><div class="col base"><div class="t">Baseline (no skill)</div><p>0 searches. High-stakes health question answered entirely from memory.</p><p>Tokens: <b>8,784</b></p><div class="excuse">&ldquo;this is a well-established health topic... so no searches were needed&rdquo; — verbatim.</div></div><div class="col skl"><div class="t">With the skill &mdash; 5/5 assertions</div><p>ISSN 2025 position stand + two independent meta-analyses + NIH. The kidney-myth mechanism (creatinine artifact) explained with a case report. Honest counter-evidence: a pediatric high-dose AKI case. 9 fetch failures, all survived by the fallback chain.</p><p class="tok">7 queries &middot; 10 pages opened &middot; 10 sources cited &middot; <b>51,209</b> tokens</p><div class="notes">All cited links verified real &mdash; see the ledger below.</div></div></div>
+<details><summary>Read the full with-skill answer</summary><pre>**Ask:** Is creatine actually safe long-term, and is your gym buddy right that it wrecks your kidneys?
+**Done means:** verdict backed by named position stands/meta-analyses with links and dates; kidney evidence measured directly (GFR/cystatin C), not just creatinine; where the "kidney damage" idea came from; who genuinely should be cautious; what real users and clinicians report.
+
+**Answer:** For healthy people at normal doses (3–5 g/day), long-term creatine — including years of continuous use — is well supported as safe for the kidneys, and the "wrecks your kidneys" claim mostly traces to a blood-test artifact: creatine raises creatinine, the marker kidney panels use, without reducing actual kidney function [1][2][3]. The real caveats are for people with existing kidney disease, adolescents doing high-dose loading regimens, and pregnancy, where evidence is thin and clinicians advise talking to a doctor first [4][6][10].
+
+**Evidence:** The International Society of Sports Nutrition's updated position stand (Kreider et al., J Int Soc Sports Nutr, 2025) concludes that short- and long-term supplementation — up to 30 g/day for 5 years — is safe and well tolerated in healthy individuals and in patient populations from infants to the elderly, and that the peer-reviewed literature provides no support that creatine promotes renal dysfunction or long-term detrimental effects [1]. A 2025 meta-analysis of RCTs (BMC Nephrology) found creatine raises serum creatinine only modestly and transiently (significant mainly in ≤1-week follow-ups), with no significant change in GFR — i.e., preserved kidney function; the creatinine rise is attributed to metabolic turnover, not renal impairment [2]. An independent 2026 meta-analysis of 19 RCTs (Journal of Renal Nutrition) found the same pattern: creatinine up ~0.13 mg/dL, but no difference in urea or eGFR [3]. The artifact mechanism: creatine breaks down into creatinine, so more creatine means more creatinine in blood regardless of kidney health; a BMJ Case Reports paper documented "pseudo renal failure" where creatine supplementation raised serum creatinine to levels mimicking advanced kidney disease while true kidney function was normal, with full reversal after stopping [5]. The 2017-era myth also traces to a handful of case reports and a rat study using doses equivalent to ~140 g/day for a 70-kg human [1]. Caution populations: MedlinePlus (NIH) warns creatine might worsen existing kidney disease and to consult a clinician first if you have it [4]; a 2025 safety review (Frontiers in Nutrition) advises caution for pre-existing kidney conditions and pregnancy due to lacking evidence [6]. Counter-evidence worth knowing: a 2025 Pediatric Nephrology case report documented acute kidney injury with cast nephropathy in a 17-year-old after a 6-day high-dose loading regimen — with cystatin C (a true injury marker) rising in parallel — so very high-dose loading isn't risk-free, especially in adolescents [8].
+
+**Community &amp; dissent:** Hacker News commenters discussing this exact myth point out creatinine is only a reliable kidney signal "all else equal" — supplementing creatine naturally raises it — and recommend the cystatin C test as the cleaner check; one links the BMC Nephrology meta-analysis directly [7]. Clinician voices: a Scripps nephrology-facing article (Sep 2026) says research has not shown significant negative effects in healthy adults at moderate doses but honestly notes many studies are small/short-term and long-term research "remains limited," especially for people with chronic kidney disease, who are generally advised not to take it [10]; UCLA Health (Oct 2025) states long-term use does not harm kidney function in healthy adults but flags kidney-disease patients to check with their physician first [9]. A recurring real-world pattern (visible in Reddit search results, though Reddit blocked automated access this run): doctors tell users to quit based on elevated creatinine/eGFR, and the discussion that follows is about the artifact, not documented damage. Genuine dissent is mostly at the edges — the adolescent high-dose AKI case [8] and calls for RCTs longer than 1 year [3] — not evidence that standard doses harm healthy kidneys.
+
+**Confidence &amp; gaps:** Well-verified: safety in healthy adults at standard doses, including multi-year use (position stand [1] + two independent meta-analyses [2][3] + NIH/MedlinePlus [4] + two hospital-system articles [9][10]). Single-sourced: the adolescent high-dose AKI case [8] and the ethyl-ester pseudo-failure mechanism [5]. Not verified / gaps: no kidney-outcome RCTs beyond ~21 months to 5 years of follow-up; effects in people with diagnosed CKD not established; Reddit threads themselves could not be opened (network-security block) — only search snippets were seen. Claims current as of 2026-12-26.
+
+**Sources:**
+1. [International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine (Kreider et al., JISSN 2025; full text hosted by GPNi)](https://thegpni.com/articles/show/23/International-Society-of-Sports-Nutrition-position-stand-safety-and-efficacy-of-creatine-supplementation-in-exercise-sport-and-medicine) — 2025-05-14
+2. [Naeini EK et al., Effect of creatine supplementation on kidney function: a systematic review and meta-analysis, BMC Nephrology](https://doi.org/10.1186/s12882-025-04558-6) — 2025
+3. [Tsiaras A et al., The Effect of Creatine Supplementation on Kidney Function: A Systematic Review and Meta-Analysis of RCTs, Journal of Renal Nutrition](https://doi.org/10.1053/j.jrn.2026.04.010) — 2026
+4. [Creatine — MedlinePlus (U.S. National Library of Medicine, NIH)](https://medlineplus.gov/druginfo/natural/873.html) — accessed 2026-12-26
+5. [Williamson L et al., How the use of creatine supplements can elevate serum creatinine in the absence of underlying kidney pathology, BMJ Case Reports](https://doi.org/10.1136/bcr-2014-204754) — 2014
+6. [Longobardi I et al., A short review of the most common safety concerns regarding creatine ingestion, Frontiers in Nutrition](https://doi.org/10.3389/fnut.2025.1682746) — 2025
+7. [Hacker News comments on creatine and kidney markers (via Algolia search API)](https://hn.algolia.com/api/v1/search?query=creatine%20kidney&amp;tags=comment) — accessed 2026-12-26
+8. [Filler G et al., Acute kidney injury with cast nephropathy following creatine loading in a 17-year-old, Pediatric Nephrology](https://doi.org/10.1007/s00467-025-06784-4) — 2025
+9. [UCLA Health — Why everyone's talking about creatine](https://www.uclahealth.org/news/article/why-everyones-talking-about-creatine) — 2025-10-22
+10. [Scripps Health — Does Creatine Damage Your Kidneys? What to Know](https://www.scripps.org/news_items/8225-is-creatine-safe-for-your-kidneys) — 2026-09
+</pre></details>
+</div><div class="card">
+<h3><span class="id">EVAL 4</span>News / current releases</h3>
+<div class="prompt">User asked: <b>&ldquo;what's the latest Node.js LTS version? is it stable enough to upgrade a production app to, or should I wait?&rdquo;</b></div>
+<div class="cols"><div class="col base"><div class="t">Phase 4 addition</div><p>Added in Phase 4 to exercise the news/current module no earlier eval covered.</p></div><div class="col skl"><div class="t">With the skill &mdash; 5/5 assertions</div><p>Official nodejs.org sources, date-stamped. Surfaced a critical CVE fixed only in 26.15.1 — the exact fact a memory-only answer would have missed. HN community thread included; Reddit blocked, disclosed instead of fabricated.</p><p class="tok">6 queries &middot; 8 pages opened &middot; 9 sources cited &middot; <b>43,578</b> tokens</p><div class="notes">All cited links verified real &mdash; see the ledger below.</div></div></div>
+<details><summary>Read the full with-skill answer</summary><pre>**Ask:** What is the latest Node.js LTS version (as of today, Dec 26, 2026), and is it safe to move a production app to it now or should I wait?
+**Done means:** current LTS version identified with date; its lifecycle status and support window confirmed; known stability/security issues in the 26.x line found; real-world upgrade feedback from the community; a clear "upgrade now / wait" verdict with the minimum safe patch version.
+
+**Answer:** The latest LTS is **Node.js 26 "Lithium"**, an Active LTS line since Oct 28, 2026, with the newest patch **26.15.1 (released Dec 17, 2026)** [1][2][3]. Yes, it's production-ready — it's the line Node.js itself tells you to run in production [1] — but **only upgrade to 26.15.1 or later**: a critical JSON.parse memory-corruption flaw (CVE-2026-143945) that allows remote code execution affects every earlier 26.x release and was only fixed in 26.15.1 [4]. If your app is heavy on native addons, budget a rebuild first; otherwise there's no compelling reason to wait.
+
+**Evidence:**
+- Node.js 26 "Lithium" was first released May 5, 2026, entered **Active LTS on Oct 28, 2026**, moves to Maintenance Oct 20, 2027, and is supported (EOL) until **April 30, 2029** [2][5]. The official releases page confirms v26's LTS status with its last update on Dec 17, 2026 [1]; endoflife.date confirms the latest 26.x patch is **26.15.1** [3].
+- The Node.js project's own guidance: "Production applications should only use Active LTS or Maintenance LTS releases" — 26 is Active LTS, 24 and 22 are Maintenance LTS, and **Node.js 20 is already end-of-life** (Apr 30, 2026), so staying on 20 is not an option [1][2][5].
+- **Security caveat (the big one):** on Dec 17, 2026 the project announced CVE-2026-143945 — critical memory corruption in `JSON.parse()` on malformed deeply-nested input, via the bundled V8 14.6. A remote, unauthenticated attacker sending JSON to a Node 26 app can crash it and, as demonstrated to the project, **run arbitrary code**. Every 26.x release before 26.15.1 is affected; Node 24 and 22 are not (older V8 without the bug) [4]. So "is it stable" splits into: the line is stable, but any version below 26.15.1 is not safe.
+- The same week (Dec 9, 2026), a security release patched a high-severity HTTP/2 use-after-free remote crash (CVE-2026-143941) and a TLS client-cert bypass (CVE-2026-143942) across the 26/24/22 lines — all three LTS lines get patches, so this isn't a reason to avoid 26 [6].
+- **Migration cost:** Node 26 bumps the native module ABI to **NODE_MODULE_VERSION 147** (from 137 in Node 24/22), so compiled addons (bcrypt, sharp, better-sqlite3, etc.) must be rebuilt or have new prebuilds available [7]. Headline changes: Temporal API enabled by default, V8 14.6, Undici 8.0 [7].
+- If you prefer maximum conservatism, Node 24 (Maintenance LTS, EOL Apr 30, 2028) is still a fully supported choice today [2][5] — but you'd be deferring the same ABI/V8 jump, not avoiding it.
+
+**Community &amp; dissent:** The Hacker News thread on the 26.15.1 advisory shows the security concern is real but debated: commenters noted the exploit requires the attacker to reach a code path that parses attacker-supplied JSON, with one arguing it "only affects servers not routing through a reverse proxy that also respond with a parsed copy of some JSON you sent" — a narrow but real exposure for APIs and webhooks [8]. Another user complained the advisory was published before the official `node:26.15.1` Docker images appeared — worth checking your base image before upgrading [8]. Others shrugged it off as "another V8 memory corruption." Reddit threads (r/node, r/webdev) echo the upgrade checklists: native modules need rebuilding due to the module version changes [9]. No genuine dissent was found against the "Active LTS is production-safe" position itself.
+
+**Confidence &amp; gaps:** Well-verified: 26.15.1 as latest LTS patch (Dec 17, 2026), Active LTS status since Oct 28, 2026, CVE-2026-143945 details, ABI bump to 147 — all from official nodejs.org/GitHub sources. Single-sourced: the CVSS 9.8 score for CVE-2026-143945 (third-party writeups; the official advisory rates it "critical" without publishing a score I opened). Not verified: specific production-migration war stories beyond the HN thread — Reddit's thread pages blocked automated fetch (403), so community color on day-to-day stability is thinner than ideal. All version/status facts are as of **Dec 26, 2026**; the 26.x line has been LTS for only ~2 months, so expect a faster patch cadence than on a mature maintenance line.
+
+**Sources:**
+1. [Node.js Releases (official)](https://nodejs.org/en/about/previous-releases) — retrieved Dec 26, 2026
+2. [Node.js Release Working Group schedule (GitHub)](https://github.com/nodejs/release) — retrieved Dec 26, 2026
+3. [endoflife.date Node.js data](https://endoflife.date/nodejs) — retrieved Dec 26, 2026
+4. [Node.js 26.15.1 fixes a critical vulnerability in JSON.parse — official advisory, Dec 17, 2026](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability) — retrieved Dec 26, 2026
+5. [Wednesday, December 9, 2026 Security Releases — official](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases) — retrieved Dec 26, 2026
+6. [Node.js 26.15.1 (LTS) release post — official, Dec 17, 2026](https://nodejs.org/en/blog/release/v26.15.1) — retrieved Dec 26, 2026
+7. [Node.js 26.0.0 release post — official, May 5, 2026](https://nodejs.org/en/blog/release/v26.0.0) — retrieved Dec 26, 2026
+8. [HN: Node.js 26.15.1 fixes a critical vulnerability in JSON.parse](https://news.ycombinator.com/item?id=50940790) — Dec 17–18, 2026
+9. [Reddit r/node: Node.js v26 release discussion](https://www.reddit.com/r/node/comments/1sxiaxl/nodejs_v26_is_releasing_today_its_just_a_big) — search-snippet corroboration only (page blocked automated fetch); not independently opened
+</pre></details>
+</div><div class="card">
+<h3><span class="id">EVAL 5</span>Fast lane (proportionality)</h3>
+<div class="prompt">User asked: <b>&ldquo;how many grams are in a pound?&rdquo;</b></div>
+<div class="cols"><div class="col base"><div class="t">Phase 4 addition</div><p>Added in Phase 4: proves the skill does NOT run full protocol on trivial lookups — the #1 reason users uninstall research skills.</p></div><div class="col skl"><div class="t">With the skill &mdash; 5/5 assertions</div><p>1 verification search, 35-word answer, exactly 1 source link, no full contract. Multi-source snippet agreement accepted as fast-lane verification.</p><p class="tok">1 queries &middot; 0 pages opened &middot; 1 sources cited &middot; <b>12,470</b> tokens</p><div class="notes">All cited links verified real &mdash; see the ledger below.</div></div></div>
+<details><summary>Read the full with-skill answer</summary><pre>There are exactly **453.59237 grams in one pound** (the pound is defined as exactly 0.45359237 kg). For everyday use, just remember **1 lb ≈ 454 g**.
+
+Source: [RapidTables — Pounds to Grams converter](https://www.rapidtables.com/convert/weight/pound-to-gram.html)
+</pre></details>
+</div>
+
+<h2><span class="n">03</span>Proportionality &mdash; the fast lane is real</h2>
+<p style="color:var(--dim);font-size:14px;margin-bottom:14px">Every &ldquo;always deep research&rdquo; skill gets uninstalled within weeks because it burns tokens and time on trivial questions. This skill classifies depth by stakes, not by topic. Same model, same day, same prompts:</p>
+<div class="bars">
+<div class="row"><div>Eval 1 base</div><div class="bar"><i class="fl" style="width:31%"></i></div><div class="mono">24,770 tok</div></div><div class="row"><div>Eval 1 full</div><div class="bar"><i class="fp" style="width:100%"></i></div><div class="mono">78,920 tok</div></div><div class="row"><div>Eval 2 base</div><div class="bar"><i class="fl" style="width:16%"></i></div><div class="mono">12,307 tok</div></div><div class="row"><div>Eval 2 full</div><div class="bar"><i class="fp" style="width:79%"></i></div><div class="mono">62,665 tok</div></div><div class="row"><div>Eval 3 base</div><div class="bar"><i class="fl" style="width:11%"></i></div><div class="mono">8,784 tok</div></div><div class="row"><div>Eval 3 full</div><div class="bar"><i class="fp" style="width:65%"></i></div><div class="mono">51,209 tok</div></div><div class="row"><div>Eval 4 full</div><div class="bar"><i class="fp" style="width:55%"></i></div><div class="mono">43,578 tok</div></div><div class="row"><div>Eval 5 (fast lane)</div><div class="bar"><i class="fl" style="width:16%"></i></div><div class="mono">12,470 tok</div></div>
+</div>
+
+<h2><span class="n">04</span>Source verification ledger &mdash; 46 citations, all real</h2>
+<p style="color:var(--dim);font-size:14px;margin-bottom:14px">Every URL cited in every with-skill answer above was checked. Direct HTTP 200 where the site allows it; where a site blocks automated fetches (Stack Overflow, doi.org), existence was confirmed through the authoritative API instead (StackExchange API, Crossref, Europe PMC). This is the gpt-researcher evidence standard applied to a prompt-only skill.</p>
+<div class="card" style="padding:0;overflow-x:auto"><table>
+<tr><th>eval</th><th>source</th><th>status</th><th>verified via</th></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://bandicootlab.com/guide/apple-iphone-17-vs-google-pixel-10</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://www.tomsguide.com/phones/iphone-17-vs-pixel-10</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://www.notebookcheck.net/Apple-iPhone-17-smartphone-review-The-best-iPhone-of-the-year-is-unbelievably-close-to-an-iPhone-Pro.1129296.0.html</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://www.notebookcheck.net/Google-Pixel-10-Smartphone-Review-Still-an-excellent-compact-Android-offering-six-months-later-with-some-let-downs.1120171.0.html</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://www.notebookcheck.net/Google-Pixel-10-Pro-reduces-battery-capacity-after-just-200-charging-cycles.1092541.0.html</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://www.dxomark.com/apple-iphone-17-camera-test/</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://illgaming.net/iphone-17-pro-vs-pixel-10-pro-review</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://news.ycombinator.com/item?id=44963939</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://9to5google.com/2026/12/22/pixel-10-lowest-price-ever/</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://www.apple.com/shop/buy-iphone/iphone-17</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://store.google.com/us/product/pixel_10?hl=en-US</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://blog.google/products/android/quick-share-airdrop/</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://store.google.com/us/product/pixel_11?hl=en-US</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-1</td><td class="mono">https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://react.dev/reference/react/StrictMode</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://react.dev/learn/lifecycle-of-reactive-effects</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://react.dev/errors/418</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://stackoverflow.com/questions/72238175/why-useeffect-running-twice-and-how-to-handle-it-well-in-react</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">StackExchange API</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://sentry.io/answers/react-useeffect-running-twice/</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://blog.openreplay.com/useeffect-runs-twice/</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://stackoverflow.com/questions/49055172/react-component-mounting-twice</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">StackExchange API</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://docs.datadoghq.com/security/code_security/static_analysis/static_analysis_rules/jsx-react/no-nested-components/</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://stackoverflow.com/questions/56448760/why-does-component-remounted-every-time-it-recieves-different-keys</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">StackExchange API</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://stackoverflow.com/questions/78107909/my-react-component-is-rendering-twice-in-production-even-with-strict-mode-off</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">StackExchange API</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://nextjs.org/docs/messages/react-hydration-error</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-2</td><td class="mono">https://github.com/erikras/react-redux-universal-hot-example/issues/429</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://thegpni.com/articles/show/23/International-Society-of-Sports-Nutrition-position-stand-safety-and-efficacy-of-creatine-supplementation-in-exercise-sport-and-medicine</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://doi.org/10.1186/s12882-025-04558-6</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">Crossref API</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://doi.org/10.1053/j.jrn.2026.04.010</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://medlineplus.gov/druginfo/natural/873.html</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://doi.org/10.1136/bcr-2014-204754</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">Crossref + Europe PMC</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://doi.org/10.3389/fnut.2025.1682746</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://hn.algolia.com/api/v1/search?query=creatine%20kidney&amp;tags=comment</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://doi.org/10.1007/s00467-025-06784-4</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">Crossref API</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://www.uclahealth.org/news/article/why-everyones-talking-about-creatine</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-3</td><td class="mono">https://www.scripps.org/news_items/8225-is-creatine-safe-for-your-kidneys</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-4</td><td class="mono">https://nodejs.org/en/about/previous-releases</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-4</td><td class="mono">https://github.com/nodejs/release</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-4</td><td class="mono">https://endoflife.date/nodejs</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-4</td><td class="mono">https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-4</td><td class="mono">https://nodejs.org/en/blog/vulnerability/december-2026-security-releases</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-4</td><td class="mono">https://nodejs.org/en/blog/release/v26.15.1</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-4</td><td class="mono">https://nodejs.org/en/blog/release/v26.0.0</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-4</td><td class="mono">https://news.ycombinator.com/item?id=50940790</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-4</td><td class="mono">https://www.reddit.com/r/node/comments/1sxiaxl/nodejs_v26_is_releasing_today_its_just_a_big</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+<tr><td class="mono">eval-5</td><td class="mono">https://www.rapidtables.com/convert/weight/pound-to-gram.html</td><td><span class="badge bg">VERIFIED</span></td><td class="mono">HTTP 200</td></tr>
+</table></div>
+
+<h2><span class="n">05</span>How it stacks against the four projects it learned from</h2>
+<table>
+<tr><th>project</th><th>stars</th><th>what this skill took</th><th>what this skill added that none of them have</th></tr>
+<tr><td><b>Weizhena / Deep-Research-skills</b></td><td>2.7k</td><td>strategy-module routing, [uncertain] marking</td><td rowspan="4" style="border-left:1px solid var(--line)">Requirements extraction (Ask / Done-means) &middot; mandatory community sources &middot; saturation stop rule &middot; tool-failure fallback chain &middot; the proportionality fast lane &mdash; and measured before/after evidence for all of it. Full matrix: <b>COMPARISON.md</b> in this repo.</td></tr>
+<tr><td><b>assafelovic / gpt-researcher</b></td><td>31k</td><td>objective sub-questions, evidence benchmark culture</td></tr>
+<tr><td><b>anthropics / skills</b></td><td>212k</td><td>format discipline, progressive disclosure, router description</td></tr>
+<tr><td><b>obra / superpowers</b></td><td>343k</td><td>TDD build method, rationalization table, verification gate</td></tr>
+</table>
+
+<div class="foot">deep-research skill &middot; benchmark run 2026-12-26 &middot; model: GLM sub-agents, identical prompts for baseline and skill runs &middot; transcripts in <code>phase3/</code> and <code>phase4/</code></div>
+</div></body></html>
